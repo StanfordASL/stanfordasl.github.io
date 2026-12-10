@@ -6163,6 +6163,30 @@ Conclusion. Game engines hold promising potential for the design and implementat
   timestamp = {2026-11-29}
 }
 
+@article{MortonPavoneEtAl2026,
+  author    = {Morton, D. and Pavone, M. and Sferrazza, C. and Sreenath, K.},
+  title     = {Safety-Conditioned Motion Tracking for Humanoid Robots},
+  journal   = {arXiv preprint arXiv:2612.03087},
+  year      = {2026},
+  abstract  = {Reinforcement learning has recently enabled humanoid robots to track agile reference motions, but blindly tracking these motions (with no knowledge of the external environment) can quickly lead to damage or injury to the robot, its surroundings, and any people in close proximity. Purely model-based safety layers provide an initial approach to addressing these problems, but these typically require strong assumptions about the dynamics model and contacts to work reliably. To reduce assumptions and address this gap in humanoid safety, we present a procedure for training whole-body tracking policies in a safety-conditioned manner, allowing the robot to capably track a reference motion when far from obstacles, and minimally adjust its behavior to remain safe when obstacles are near. In experiments on highly-constrained scenes, we demonstrate a reduction in expected constraint violation magnitude of 97\% across a suite of reference motions, and show successful transfer to collision-free motion tracking on hardware. Our findings extend to cases where we evaluate on collision geometry unseen in training, and with runtime-adjusted conservatism parameters. Broadly, results suggest that safety can be learned as a natural extension of motion tracking. Code and additional media are available at: https://amazon-far.github.io/safe_motion_tracking},
+  url       = {https://arxiv.org/abs/2612.03087},
+  keywords  = {sub},
+  owner     = {asl-reminder-bot},
+  timestamp = {2026-12-10}
+}
+
+@article{LiuKwokEtAl2026,
+  author    = {Liu, Y. and Kwok, J. and Hong, Y. and Pabon, L. and Dao, J. and Cao, Z. and Gao, C. and Choi, Y. and Mirhoseini, A. and Guibas, L. and Pavone, M.},
+  title     = {RoboVerify: A Self-Verification Framework for Agentic Robotics},
+  journal   = {arXiv preprint arXiv:2611.40769},
+  year      = {2026},
+  abstract  = {Large language model (LLM) agents are a promising way to control robots, but frontier agents are costly. A hierarchical design eases this: a vision-language-action (VLA) policy (System 1) executes most manipulation steps, and a tool-using agent (System 2) takes over only when it fails. This cuts agent calls and latency, but each call stays costly: reliable frontier agents are expensive, while cheaper models fail far more often. We find that this gap is mostly one of reliability, not capability: a cheaper model can often produce the right recovery action, but a single sample is unstable. We introduce RoboVerify, a model-agnostic, training-free self-verification framework that samples several candidate actions per decision and lets the same model verify them and choose one. At its core is grounded self-verification: the verifier judges candidates against code-computed geometric evidence pooled across samples, not their explanations. To evaluate failure-time takeover, we build TakeOver-520, a benchmark of 520 real pi0.5 failures in three simulation suites (RoboDojo, RoboCasa, PolaRiS). On TakeOver-520, RoboVerify closes 83\% of the gap in recovery success between DeepSeek-V4.1-Flash and the frontier agent GPT-6 Astra, at 7.4-10.3x lower cost. It also transfers to complete tasks: on a real robot, it raises success from 20.8\% to 75.0\%, close to the frontier agent. These results suggest that, on some tasks, cheaper models can replace frontier models in robot control at much lower cost.},
+  url       = {https://arxiv.org/abs/2611.40769},
+  keywords  = {sub},
+  owner     = {asl-reminder-bot},
+  timestamp = {2026-12-10}
+}
+
 @Comment{jabref-meta: databaseType:bibtex;}
 
 @Comment{jabref-meta: saveOrderConfig:specified;citationkey;false;author;true;title;true;}
