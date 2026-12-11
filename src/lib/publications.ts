@@ -1,7 +1,7 @@
 import fs from 'fs'
 import path from 'path'
 
-export type PublicationSectionKey = 'preprints' | 'publications' | 'theses'
+export type PublicationSectionKey = 'publications' | 'theses'
 
 export interface Publication {
   key: string
@@ -789,7 +789,6 @@ export function getPublicationSections(): PublicationSection[] {
     .sort(byRecency)
 
   cachedSections = [
-    { key: 'preprints', title: 'Preprints', items: preprints },
     { key: 'publications', title: 'Publications', items: publications },
     { key: 'theses', title: 'Theses', items: theses },
   ]
