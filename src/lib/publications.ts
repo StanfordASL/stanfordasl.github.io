@@ -736,7 +736,10 @@ export function getPublicationsForPerson(person: {
   const key = personKey(person)
   if (!key.endsWith('|') && key.includes('|')) {
     const excluded = new Set(person.excludePubs ?? [])
-    const all = getPublicationSections().flatMap((section) => section.items)
+    const seen = new Set<string>()
+    const all = getPublicationSections()
+      .flatMap((section) => section.items)
+      .filter((pub) => !seen.has(pub.key) && !!seen.add(pub.key))
     return all
       .filter((pub) => !excluded.has(pub.key) && pub.authors.some((a) => nameKey(a) === key))
       .sort(byRecency)
@@ -757,7 +760,17 @@ export function getPublicationSections(): PublicationSection[] {
     .filter((entry) => entry.keywords.includes('sub'))
     .sort(byRecency)
 
-  const publications = entries
+  // Preprints also appear under Publications, tagged "submitted", until a venue is added.
+  const submitted = preprints.map((entry) => {
+    const status = entry.status ?? 'Submitted'
+    return {
+      ...entry,
+      status,
+      citation: entry.citation.includes(`(${status})`) ? entry.citation : `${entry.citation} (${status})`,
+    }
+  })
+
+  const published = entries
     .filter((entry) => {
       if (entry.type === 'incollection' || entry.type === 'techreport') {
         return true
@@ -768,6 +781,8 @@ export function getPublicationSections(): PublicationSection[] {
       return false
     })
     .sort(byRecency)
+
+  const publications = [...published, ...submitted].sort(byRecency)
 
   const theses = entries
     .filter((entry) => entry.type === 'phdthesis')
