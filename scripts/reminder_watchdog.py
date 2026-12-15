@@ -122,6 +122,9 @@ def check_inbox(state):
                 continue
             if subj.lower().startswith(("automatic reply", "out of office", "[asl website] recorded")):
                 continue
+            low = frm.lower()
+            if "mailer-daemon" not in low and "postmaster" not in low and "stanford.edu" not in low:
+                continue  # marketing / unrelated mail from outside Stanford
             txt = p.norm(p.top_of_reply(p.message_text(m)))
             if p.norm(p.VALIDATE_PHRASE) in txt or p.norm(p.DISMISS_PHRASE) in txt:
                 continue  # parseable; the daily run handles it
