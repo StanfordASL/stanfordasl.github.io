@@ -5985,18 +5985,6 @@ Conclusion. Game engines hold promising potential for the design and implementat
   timestamp = {2026-07-06}
 }
 
-@article{AigueperseBuurmeijerEtAl2026,
-  author    = {Aigueperse, A. and Buurmeijer, H. and ALonso, C. A. and Pavone, M.},
-  title     = {Token Commitment as a Control Surface for Steering Masked Diffusion Generation},
-  journal   = {arXiv preprint arXiv:2611.21669},
-  year      = {2026},
-  abstract  = {Masked diffusion models repeatedly predict provisional tokens before a sampler decides which predictions become permanent. Existing inference-time steering methods primarily modify activations, logits, or denoising trajectories, while treating this commitment policy as a fixed decoding detail. We instead study token commitment as a diffusion-specific control surface and separate it into two decisions: which tokens to commit and how many tokens to commit at each step. For the first, we introduce counterfactual target-aware commitment, which ranks unresolved positions by a mixture of model confidence and leave-one-token-out target contribution. For the second, we introduce calibrated adaptive budgets driven by target progress and confidence. Across language and vision-language settings in the LLaDA family, multiple targets, two activation-steering methods, and an unsteered control, both mechanisms yield empirically monotonic target-quality trade-offs in every configuration we evaluate. Adaptive schedules also recover competitive operating points relative to scorer-free stochastic schedules matched in average denoising cost. Because both mechanisms require only a scalar score evaluated on a provisional completion, they apply unchanged when the target is an automatic proxy for task success rather than an output attribute: NLI entailment for dialogue summarization and CLIPScore for captioning, neither of which corresponds to a single reusable steering direction. We reproduce the behavior of both mechanisms on a second masked-diffusion family, Dream-7B, for one control target and one task-success target. These results characterize commitment--which provisional predictions become irreversible, and how rapidly--as an interpretable control surface for steering masked diffusion generation under the conditions we test.},
-  url       = {https://arxiv.org/abs/2611.21669},
-  keywords  = {sub},
-  owner     = {asl-reminder-bot},
-  timestamp = {2026-11-29}
-}
-
 @article{KaundinyaLeoneEtAl2026,
   author    = {Kaundinya, R. S. and Leone, M. and Sabella, R. and Buurmeijer, H. and Pabon, L. and Alora, J. I. and Pavone, M. and Haller, G.},
   title     = {Data-Driven Precision Control of Soft Helicoid Robots},
@@ -6139,18 +6127,6 @@ Conclusion. Game engines hold promising potential for the design and implementat
   year      = {2026},
   abstract  = {Robots must often continue a task after a target moves, the viewpoint shifts, or an obstacle appears, even though their earlier observations and committed actions reflect the previous scene. Many simulation robustness benchmarks fix external conditions at reset, leaving this temporal challenge underexamined. We introduce LIBERO-MAX, a benchmark of 8,000 paired cases spanning eight types of changes to geometry, observations, appearance, clutter, and paths. Each pair compares task execution with and without a mid-task event, holding the task, initial state, policy seed, and pre-event action sequence fixed. This controlled comparison distinguishes event-associated regressions from failures already present without the change. Across fourteen current VLA, hybrid, and world-action policies, events reduce success by 11.0-25.7 percentage points. Event profiles reveal shared vulnerabilities to geometry and observation changes, while policy-family rankings interleave. Camera controls show that robustness reflects both competence under the changed conditions and the trajectory from which they are encountered; varying query cadence does not eliminate the gap. Together, the paired protocol and temporal diagnostics establish LIBERO-MAX as a reproducible testbed for diagnosing failures under mid-execution changes and measuring progress toward robot policies that remain effective as the world changes.},
   url       = {https://arxiv.org/abs/2609.36518},
-  keywords  = {sub},
-  owner     = {asl-reminder-bot},
-  timestamp = {2026-11-29}
-}
-
-@article{JeddiZhangEtAl2026,
-  author    = {Jeddi, A. and Zhang, E. and Gerigk, J. and Karaimer, H. and Azadani, M. N. and Luo, J. and Le, M. N. and Aminian, G. and Buurmeijer, H. and Chen, Y. and Sigal, L. and Gilitschenski, I. and Derpanis, K. G. and Pavone, M. and Taati, B.},
-  title     = {SCOPD: Sparse-Context On-Policy Self-Distillation for Efficient Vision-Language Models},
-  journal   = {arXiv preprint arXiv:2609.34044},
-  year      = {2026},
-  abstract  = {Reasoning vision-language models (VLMs) process images and videos as long sequences of visual tokens, making inference expensive. Training-free token pruning reduces this cost, but aggressive compression can sharply degrade performance, often attributed to irreversible loss of task-relevant visual information. We show that this explanation is incomplete. In a fixed-context Pass@K analysis, repeated sampling from the same pruned visual representation recovers many examples missed by greedy decoding, indicating that useful visual evidence can remain accessible but be used unreliably. We call this the representation-utilization gap. Motivated by this observation, we introduce SCOPD, a sparse-context on-policy self-distillation framework in which a student generates reasoning trajectories from pruned visual tokens while a privileged full-context teacher supervises the same on-policy prefixes. SCOPD requires no ground-truth responses, architectural changes, or additional inference-time computation. We further introduce SCOPD+, which uses a small visual-budget intervention to identify visually sensitive response positions and selectively distill them. At 10\% visual-token retention, the Vanilla model retains 86.37\% of its unpruned performance across 13 benchmarks. SCOPD raises this to 90.49\%, while SCOPD+ further improves it to 92.43\%. Across token budgets, benchmarks, and pruning operators, our results show that efficient reasoning depends not only on which visual information survives pruning, but also on how reliably the model learns to use it.},
-  url       = {https://arxiv.org/abs/2609.34044},
   keywords  = {sub},
   owner     = {asl-reminder-bot},
   timestamp = {2026-11-29}
